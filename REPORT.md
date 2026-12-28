@@ -54,7 +54,7 @@
 
 - Upstream: <https://github.com/dkaraush/tinyasr>, закреплённый commit `39021c5372df3d311c9968583c60331e03ab097b` (`tinyasr_version() == 10`, один язык на сессию).
 - `Vendor/include/tinyasr.h` и `Vendor/Notices/TinyASR-LICENSE.txt` сверены с upstream по SHA-256:
-  - заголовок: `33784b10f073947805fd4b878febd8b8761c92ba17a71a010de19cae32b4b073`;
+  - заголовок: `56637eb7785bbe79e38f97dc445ff47773f4f24ae1aa18bf379d1aec177962d5`;
   - лицензия GPL-3.0-or-later: `230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809`.
 - На Windows локально (в temporary-клоне upstream) выполнена реальная сборка `cargo build --release --features c-api` — успешно, получен `tinyasr.lib` (15 842 406 байт). Probe-программа загрузила **настоящие** `en-ru-uk.tzf` и `silero_vad.onnx` через `tinyasr_load_file`, вызвала `tinyasr_session_new` для `ru`, `tinyasr_session_push` и `tinyasr_session_finish`:
   - `tinyasr_version=10`;

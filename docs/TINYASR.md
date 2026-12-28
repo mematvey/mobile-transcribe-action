@@ -6,7 +6,7 @@
 - Commit: `39021c5372df3d311c9968583c60331e03ab097b`
 - Версия API: `tinyasr_version() == 10` (один язык на сессию распознавания).
 - Заголовок: `Vendor/include/tinyasr.h` — точная копия `include/tinyasr.h` из закреплённого commit.
-  SHA-256: `33784b10f073947805fd4b878febd8b8761c92ba17a71a010de19cae32b4b073`.
+  SHA-256: `56637eb7785bbe79e38f97dc445ff47773f4f24ae1aa18bf379d1aec177962d5`.
 - Лицензия: GPL-3.0-or-later. Текст: `Vendor/Notices/TinyASR-LICENSE.txt`.
 - Источники и лицензии: `Vendor/Notices/Sources.txt`.
 

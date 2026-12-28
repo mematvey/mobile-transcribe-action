@@ -6,7 +6,7 @@ Upstream-библиотека:
   Закреплённый commit: 39021c5372df3d311c9968583c60331e03ab097b
   Версия API: tinyasr_version() == 10
   Заголовок: Vendor/include/tinyasr.h (точная копия include/tinyasr.h)
-  SHA-256 заголовка: 33784b10f073947805fd4b878febd8b8761c92ba17a71a010de19cae32b4b073
+  SHA-256 заголовка: 56637eb7785bbe79e38f97dc445ff47773f4f24ae1aa18bf379d1aec177962d5
 
 Модели (Hugging Face, TelegramMessenger/TinyASR):
   https://huggingface.co/TelegramMessenger/TinyASR
