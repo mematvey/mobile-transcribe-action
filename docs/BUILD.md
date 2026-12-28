@@ -123,7 +123,7 @@ xcodegen generate --spec project.yml
 open MobileTranscribeAction.xcodeproj
 ```
 
-`MobileTranscribeAction.xcodeproj` генерируется XcodeGen и игнорируется git. Для открытия в Xcode нужны существующие `Vendor/Models`, `Vendor/lib/libtinyasr.a` и `Config/Info.plist`; без них XcodeGen/сборка не пройдут. Подпись в проекте отключена (`CODE_SIGNING_ALLOWED: NO`), для запуска на устройстве подписывайте готовый IPA через Sideloadly/AltStore (см. `docs/WINDOWS.md`) либо настройте свою команду/профиль в Xcode вручную.
+`MobileTranscribeAction.xcodeproj` генерируется XcodeGen и игнорируется git. Для открытия в Xcode нужны существующие `Vendor/Models`, `Vendor/lib/libtinyasr.a` и `Config/Info.plist`; без них XcodeGen/сборка не пройдут. В CI подпись отключена параметром `CODE_SIGNING_ALLOWED=NO`. Для установки через Xcode см. [инструкцию для Mac](MACOS.md), для запуска на устройстве подписывайте готовый IPA через Sideloadly/AltStore (см. `docs/WINDOWS.md`) либо настройте свою команду/профиль в Xcode вручную.
 
 ## Статическая проверка
 

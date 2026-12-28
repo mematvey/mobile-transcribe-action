@@ -60,6 +60,34 @@ jobs:
           python3 scripts/check_ipa.py dist/MobileTranscribeAction.ipa
           cd dist
           shasum -a 256 MobileTranscribeAction.ipa MobileTranscribeAction-CorrespondingSource.zip > SHA256SUMS
+      - name: Prepare and test the standalone Xcode project
+        run: |
+          set -euo pipefail
+          name=MobileTranscribeAction
+          folder="dist/PhoneDictation"
+          mkdir -p "$folder/Vendor/lib"
+          cp -R "$name.xcodeproj" App Config LICENSE "$folder/"
+          cp -R Vendor/include Vendor/Models Vendor/Notices "$folder/Vendor/"
+          cp Vendor/lib/libtinyasr.a "$folder/Vendor/lib/"
+          cp docs/MACOS.md "$folder/INSTALL.md"
+          ditto -c -k --keepParent "$folder" "dist/$name-Mac.zip"
+          ditto -x -k "dist/$name-Mac.zip" "$RUNNER_TEMP/mac-test"
+          cd "$RUNNER_TEMP/mac-test/PhoneDictation"
+          xcodebuild -project "$name.xcodeproj" -scheme "$name" -configuration Debug \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/mac-build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          app="$RUNNER_TEMP/mac-build/Build/Products/Debug-iphoneos/$name.app"
+          cmp Vendor/Models/en-ru-uk.tzf "$app/Models/en-ru-uk.tzf"
+          cmp Vendor/Models/silero_vad.onnx "$app/Models/silero_vad.onnx"
+          test -s "$app/Metadata.appintents/extract.actionsdata"
+      - name: Upload standalone Xcode project
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: MobileTranscribeAction-Mac
+          path: dist/MobileTranscribeAction-Mac.zip
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
       - name: Upload verified artifacts
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:

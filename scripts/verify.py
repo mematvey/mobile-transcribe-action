@@ -559,7 +559,7 @@ def check_project_yml():
         ("name: MobileTranscribeAction", r"(?m)^name:\s*MobileTranscribeAction\s*$"),
         ("deploymentTarget iOS 17.0", r"iOS:\s*[\"']?17\.0[\"']?"),
         ("SWIFT_VERSION 5.0", r"SWIFT_VERSION:\s*[\"']?5\.0[\"']?"),
-        ("CODE_SIGNING_ALLOWED: NO", r"CODE_SIGNING_ALLOWED:\s*NO\b"),
+        ("CODE_SIGN_STYLE: Automatic", r"CODE_SIGN_STYLE:\s*Automatic\b"),
         ("ENABLE_USER_SCRIPT_SANDBOXING: NO", r"ENABLE_USER_SCRIPT_SANDBOXING:\s*NO\b"),
         ("PRODUCT_BUNDLE_IDENTIFIER", r"PRODUCT_BUNDLE_IDENTIFIER:\s*com\.personal\.MobileTranscribeAction\b"),
         ("PRODUCT_NAME", r"PRODUCT_NAME:\s*MobileTranscribeAction\b"),
