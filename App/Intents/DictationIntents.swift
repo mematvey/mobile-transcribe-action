@@ -18,16 +18,14 @@ struct StartDictationIntent: AppIntent {
 /// Провайдер App Shortcuts, доступных в том числе с Action Button.
 struct DictationShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
-        [
-            AppShortcut(
-                intent: StartDictationIntent(),
-                phrases: [
-                    "Начать диктовку в \(.applicationName)",
-                    "Надиктовать в \(.applicationName)"
-                ],
-                shortTitle: "Начать диктовку",
-                systemImageName: "mic.fill"
-            )
-        ]
+        AppShortcut(
+            intent: StartDictationIntent(),
+            phrases: [
+                "Начать диктовку в \(.applicationName)",
+                "Надиктовать в \(.applicationName)"
+            ],
+            shortTitle: "Начать диктовку",
+            systemImageName: "mic.fill"
+        )
     }
 }
