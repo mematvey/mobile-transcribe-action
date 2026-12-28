@@ -1,0 +1,28 @@
+# Модели скачиваются скриптом сборки, в git хранится только .gitkeep.
+Vendor/Models/*
+!Vendor/Models/.gitkeep
+
+# Собранная статическая библиотека TinyASR.
+Vendor/lib/*
+!Vendor/lib/.gitkeep
+
+# Скачанный upstream и кэш сборки/моделей.
+.build/
+upstream/
+
+# Артефакты Xcode и упаковки.
+build/
+dist/
+DerivedData/
+*.xcodeproj
+*.xcuserstate
+xcuserdata/
+*.ipa
+
+# Генерируется scripts/download-models.sh / download-models.ps1.
+Vendor/Notices/Model-SHA256.txt
+
+# Системный и локальный мусор.
+.DS_Store
+__pycache__/
+*.pyc

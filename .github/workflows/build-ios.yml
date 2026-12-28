@@ -1,0 +1,81 @@
+name: Build iOS IPA
+"on":
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    name: Windows checks
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Static checks and script parsing
+        shell: pwsh
+        run: |
+          ./scripts/verify.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem scripts/*.ps1 | ForEach-Object {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$null, [ref]$errors) | Out-Null
+            if ($errors) { throw $errors }
+          }
+          python -m unittest discover -s tests
+  build:
+    name: Swift tests and unsigned IPA
+    needs: checks
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Install build tools
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          rustup default stable
+          rustup target add aarch64-apple-ios
+          if ! command -v xcodegen >/dev/null; then
+            brew install xcodegen
+          fi
+          xcodegen --version
+          for script in scripts/*.sh; do bash -n "$script"; done
+          python3 scripts/verify.py
+      - name: Test TinyASR and build the app
+        run: |
+          set -o pipefail
+          mkdir -p dist
+          bash scripts/build-ios.sh 2>&1 | tee dist/build.log
+      - name: Verify the packaged IPA
+        run: |
+          python3 scripts/check_ipa.py dist/MobileTranscribeAction.ipa
+          cd dist
+          shasum -a 256 MobileTranscribeAction.ipa MobileTranscribeAction-CorrespondingSource.zip > SHA256SUMS
+      - name: Upload verified artifacts
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: MobileTranscribeAction-iOS
+          path: |
+            dist/MobileTranscribeAction.ipa
+            dist/MobileTranscribeAction-CorrespondingSource.zip
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: MobileTranscribeAction-build-log
+          path: dist/build.log
+          if-no-files-found: ignore
+          retention-days: 14

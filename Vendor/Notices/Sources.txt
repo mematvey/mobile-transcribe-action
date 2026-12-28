@@ -1,0 +1,41 @@
+TinyASR — источники и лицензии
+================================
+
+Upstream-библиотека:
+  https://github.com/dkaraush/tinyasr
+  Закреплённый commit: 39021c5372df3d311c9968583c60331e03ab097b
+  Версия API: tinyasr_version() == 10
+  Заголовок: Vendor/include/tinyasr.h (точная копия include/tinyasr.h)
+  SHA-256 заголовка: 33784b10f073947805fd4b878febd8b8761c92ba17a71a010de19cae32b4b073
+
+Модели (Hugging Face, TelegramMessenger/TinyASR):
+  https://huggingface.co/TelegramMessenger/TinyASR
+  Страница моделей: https://huggingface.co/TelegramMessenger/TinyASR/tree/main/models
+  Пак en-ru-uk:
+    https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/en-ru-uk.tzf.gz
+    gzip: 33 400 935 байт
+      SHA-256: 5215d4e6c90b9c119f1267862d83833ba5b6ea9c28c5df4ebefe4265e26f2f53
+    распакованный en-ru-uk.tzf: 38 257 705 байт
+      SHA-256: 78ab8bfdf294829dcc804ec9403283bb9ce4e69483ea59812c49ea5934b7ee69
+  VAD Silero:
+    https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/silero_vad.onnx.gz
+    gzip: 1 936 861 байт
+      SHA-256: 4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13
+    распакованный silero_vad.onnx: 2 204 103 байт
+      SHA-256: f6f4407b41e05e277e7f5cfd9b9ae957b1dfe763c6076a934734c0b448e09b31
+
+Silero VAD:
+  https://github.com/snakers4/silero-vad
+  Лицензия: MIT
+
+Лицензия TinyASR:
+  Библиотека tinyasr и файлы моделей распространяются под GNU General Public
+  License v3.0 or later (GPL-3.0-or-later). Текст лицензии upstream сохранён
+  в Vendor/Notices/TinyASR-LICENSE.txt без изменений
+  (SHA-256: 230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809).
+
+  Модель en-ru-uk.tzf и silero_vad.onnx распространяются в составе IPA-сборки
+  приложения. При распространении приложения с библиотекой и/или моделями
+  необходимо соблюдать условия GPL-3.0-or-later, включая предоставление
+  соответствующего исходного кода и сохранение уведомлений о лицензии.
+  Проект не аффилирован с Telegram.

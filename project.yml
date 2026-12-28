@@ -1,0 +1,32 @@
+name: MobileTranscribeAction
+options:
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGNING_ALLOWED: NO
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  MobileTranscribeAction:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Vendor/Models
+        type: folder
+      - path: Vendor/Notices
+        type: folder
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.personal.MobileTranscribeAction
+        PRODUCT_NAME: MobileTranscribeAction
+        INFOPLIST_FILE: Config/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_OBJC_BRIDGING_HEADER: Vendor/include/tinyasr.h
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/Vendor/include"
+        LIBRARY_SEARCH_PATHS: "$(SRCROOT)/Vendor/lib"
+        OTHER_LDFLAGS: "$(inherited) -ltinyasr -liconv -framework Security -framework CoreFoundation -framework Foundation"
+        TARGETED_DEVICE_FAMILY: "1"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
